@@ -30,23 +30,23 @@ const router = createRouter({
   routes,
 })
 
-// router.beforeEach((to) => {
-//   if (to.path === '/login') return true
-//   try {
-//     const raw = localStorage.getItem('localUserInfoStorage')
-//     if (!raw) {
-//       ElMessage.warning('登录已过期，请重新登录')
-//       return '/login'
-//     }
-//     const userInfo = JSON.parse(raw)
-//     if (!userInfo.id) {
-//       ElMessage.warning('登录已过期，请重新登录')
-//       return '/login'
-//     }
-//   } catch {
-//     return '/login'
-//   }
-//   return true
-// })
+router.beforeEach((to) => {
+  if (to.path === '/login') return true
+  try {
+    const raw = localStorage.getItem('localUserInfoStorage')
+    if (!raw) {
+      ElMessage.warning('登录已过期，请重新登录')
+      return '/login'
+    }
+    const userInfo = JSON.parse(raw)
+    if (!userInfo.id) {
+      ElMessage.warning('登录已过期，请重新登录')
+      return '/login'
+    }
+  } catch {
+    return '/login'
+  }
+  return true
+})
 
 export default router

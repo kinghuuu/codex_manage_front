@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 // 登录
-export const login_api = (data) => {
+export const loginApi = (data) => {
   return request({
     method: 'POST',
     url: '/axios/api/auth/login',
@@ -10,7 +10,7 @@ export const login_api = (data) => {
 }
 
 // 注册
-export const register_api = (data) => {
+export const registerApi = (data) => {
   return request({
     method: 'POST',
     url: '/axios/api/auth/register',
