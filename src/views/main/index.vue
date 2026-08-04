@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { Expand, Fold, House, Setting, User, Tickets } from '@element-plus/icons-vue'
+import { Expand, Fold, House, Setting, User, Tickets, Message } from '@element-plus/icons-vue'
 import { baseMenus } from '@/router/baseMenus'
 
 const route = useRoute()
@@ -12,6 +12,7 @@ const menuIconMap = {
   Setting,
   User,
   Tickets,
+  Message,
 }
 
 const activeMenu = computed(() => route.path)

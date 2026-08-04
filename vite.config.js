@@ -21,6 +21,7 @@ const loadAppSettings = () => {
 }
 
 const LOCAL_TEST = String(loadAppSettings().VITE_LOCAL_TEST || '').trim()
+const DIFY_TARGET = String(loadAppSettings().DIFY_TARGET || 'http://192.168.111.101:55080').replace(/\/+$/, '')
 
 export default defineConfig({
   plugins: [vue()],
@@ -39,6 +40,11 @@ export default defineConfig({
         target: LOCAL_TEST,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/axios/, ''),
+      },
+      '/dify': {
+        target: DIFY_TARGET,
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/dify/, ''),
       },
     },
   },

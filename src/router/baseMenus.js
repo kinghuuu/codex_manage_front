@@ -9,6 +9,15 @@ export const baseMenus = [
     component: () => import('@/views/home/index.vue'),
   },
   {
+    path: '/chat',
+    name: 'Chat',
+    meta: {
+      title: '聊天',
+      icon: 'Message',
+    },
+    component: () => import('@/views/chat/index.vue'),
+  },
+  {
     path: '/newsCenter',
     name: 'NewsCenter',
     redirect: '/newsCenter/news',
